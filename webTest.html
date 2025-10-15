@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Phones & Cameras Store — Sitemap, Wireframes, API/DB, Checklist</title>
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#121620; --ink:#e6ebf5; --muted:#aab3c2; --acc:#7cc4ff; --line:#1f2a3d;
+    --good:#2f8a4c; --warn:#b48a2c; --bad:#b35555; --chip:#172034; --chipb:#273653; --btn:#1f3a6b; --btnb:#385596;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:linear-gradient(160deg,#0a0f1c,#0b0d12);color:var(--ink);font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial}
+  a{color:var(--acc);text-decoration:none}
+  .wrap{max-width:1200px;margin:24px auto;padding:0 16px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .nav{position:sticky;top:0;background:rgba(11,13,18,.85);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:3}
+  .nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px}
+  .nav h1{font-size:18px;margin:0;margin-right:auto}
+  button,.btn{padding:9px 12px;border-radius:10px;border:1px solid var(--btnb);background:var(--btn);color:#eaf0ff;cursor:pointer}
+  .ghost{background:transparent}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .pill{border:1px solid var(--chipb);background:var(--chip);padding:4px 8px;border-radius:999px;font-size:12px}
+  .small{color:var(--muted);font-size:12px}
+  .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size:13px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#0f1420;cursor:pointer}
+  .tab.active{border-color:#3a5a8f;background:#13203a}
+  .hidden{display:none}
+
+  /* Wireframe blocks */
+  .wf{border:2px dashed #273653;border-radius:12px;padding:12px;min-height:160px;background:#0f1420}
+  .wf .box{border:1px dashed #3a5a8f;border-radius:8px;height:50px;margin:6px 0}
+  .wf .bar{height:16px;background:#172034;border:1px solid #273653;border-radius:6px;margin:4px 0}
+  .wf .img{height:120px;background:#0e1626;border:1px dashed #3a5a8f;border-radius:10px;margin:6px 0;display:grid;place-items:center;color:#8fb8ff}
+
+  /* Printable checklist */
+  @media print{
+    body{background:white;color:black}
+    .nav,.no-print{display:none !important}
+    .wrap{max-width:900px}
+    .card{border:1px solid #999}
+    .printable{display:block !important}
+  }
+
+  details{border:1px solid var(--line);border-radius:10px;padding:10px;background:#0f1420}
+  details>summary{cursor:pointer}
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="wrap">
+      <h1>Store MVP Kit</h1>
+      <div class="tabs no-print">
+        <div class="tab active" data-v="sitemap" onclick="show('sitemap')">Clickable Sitemap & Wireframes</div>
+        <div class="tab" data-v="api" onclick="show('api')">DB Schema + FastAPI Routes</div>
+        <div class="tab" data-v="checklist" onclick="show('checklist')">Grading Checklist (printable)</div>
+      </div>
+      <button class="ghost no-print" onclick="downloadSelf()">⬇ Save as HTML</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- SECTION: SITEMAP/WIREFRAMES -->
+    <section id="sitemap" class="section">
+      <div class="grid">
+        <div class="card">
+          <h2>Clickable Sitemap</h2>
+          <p class="small">Click any page. This is a low‑fi HTML prototype; each link swaps the wireframe on the right.</p>
+          <ul id="siteLinks" class="mono" style="padding-left:0;list-style:none">
+            <li>• <a href="#home" onclick="go('home')">Home</a></li>
+            <li>• <a href="#category" onclick="go('category')">Category Listing</a> <span class="pill">filters</span></li>
+            <li>• <a href="#product" onclick="go('product')">Product Detail</a> <span class="pill">variants/condition</span></li>
+            <li>• <a href="#cart" onclick="go('cart')">Cart</a></li>
+            <li>• <a href="#checkout" onclick="go('checkout')">Checkout</a> <span class="pill">Stripe</span></li>
+            <li>• <a href="#admin" onclick="go('admin')">Admin</a> <span class="pill">inventory/orders</span></li>
+          </ul>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Key flows</h3>
+            <ol>
+              <li>Browse ➝ Category ➝ Product ➝ Add to Cart ➝ Checkout</li>
+              <li>Admin ➝ Add Product/Variant (grade, price, qty) ➝ Publish</li>
+              <li>Optional: Buyback form ➝ Quote ➝ Shipping label ➝ Receive ➝ List</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <h2 id="wfTitle">Wireframe: Home</h2>
+            <div class="row">
+              <span class="pill" id="wfHint">header • hero • featured • CTA</span>
+            </div>
+          </div>
+          <div id="wf" class="wf"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <details open>
+          <summary><b>Notes for design/SEO</b></summary>
+          <ul>
+            <li>Semantic URLs: <code class="mono">/phones/apple/iphone-13</code>, <code class="mono">/cameras/canon/eos-r6</code></li>
+            <li>schema.org <code class="mono">Product</code> + <code class="mono">Offer</code> + <code class="mono">AggregateRating</code></li>
+            <li>Condition rubric shown above the fold; trust badges (return policy, warranty, payments)</li>
+            <li>Lazy‑load images, WebP/AVIF, multiple angles; EXIF removal on upload</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION: API/DB -->
+    <section id="api" class="section hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>Relational Schema (Postgres)</h2>
+<pre class="mono" style="white-space:pre;overflow:auto;max-height:420px">-- Categories/Products/Variants
+CREATE TABLE category (
+  id SERIAL PRIMARY KEY,
+  slug TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  parent_id INT REFERENCES category(id)
+);
+
+CREATE TABLE product (
+  id SERIAL PRIMARY KEY,
+  category_id INT REFERENCES category(id) ON DELETE SET NULL,
+  brand TEXT NOT NULL,
+  model TEXT NOT NULL,
+  title TEXT NOT NULL,
+  specs JSONB DEFAULT '{}'::jsonb,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_product_search ON product USING GIN ((to_tsvector('simple', coalesce(brand,'')||' '||coalesce(model,'')||' '||coalesce(title,''))));
+
+-- One physical sellable item configuration (price/stock/condition)
+CREATE TABLE variant (
+  id SERIAL PRIMARY KEY,
+  product_id INT NOT NULL REFERENCES product(id) ON DELETE CASCADE,
+  sku TEXT UNIQUE,
+  condition_grade TEXT NOT NULL CHECK (condition_grade IN ('A','B','C','New','Refurb')),
+  attributes JSONB NOT NULL DEFAULT '{}'::jsonb, -- e.g., {"storage":"128GB","color":"black","mount":"RF"}
+  price_cents INT NOT NULL CHECK (price_cents >= 0),
+  compare_at_cents INT,
+  qty INT NOT NULL DEFAULT 0,
+  warranty_days INT NOT NULL DEFAULT 0,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE media (
+  id SERIAL PRIMARY KEY,
+  variant_id INT REFERENCES variant(id) ON DELETE CASCADE,
+  url TEXT NOT NULL,
+  alt TEXT DEFAULT ''
+);
+
+-- Optional serial/IMEI captured per order item
+CREATE TABLE variant_serial (
+  id SERIAL PRIMARY KEY,
+  variant_id INT REFERENCES variant(id) ON DELETE CASCADE,
+  serial TEXT UNIQUE,
+  imei TEXT UNIQUE,
+  status TEXT NOT NULL DEFAULT 'in_stock' -- in_stock | reserved | sold
+);
+
+-- Users & Orders
+CREATE TABLE app_user (
+  id SERIAL PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  name TEXT,
+  password_hash TEXT, -- if running own auth; otherwise magic links / OAuth
+  address JSONB DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE order_hdr (
+  id SERIAL PRIMARY KEY,
+  user_id INT REFERENCES app_user(id),
+  status TEXT NOT NULL DEFAULT 'pending', -- pending | paid | fulfilled | cancelled | refunded
+  currency TEXT NOT NULL DEFAULT 'USD',
+  subtotal_cents INT NOT NULL DEFAULT 0,
+  tax_cents INT NOT NULL DEFAULT 0,
+  shipping_cents INT NOT NULL DEFAULT 0,
+  total_cents INT NOT NULL DEFAULT 0,
+  stripe_pi TEXT, -- payment intent id
+  stripe_cs TEXT, -- checkout session id
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE order_item (
+  id SERIAL PRIMARY KEY,
+  order_id INT NOT NULL REFERENCES order_hdr(id) ON DELETE CASCADE,
+  variant_id INT REFERENCES variant(id),
+  qty INT NOT NULL CHECK (qty>0),
+  unit_price_cents INT NOT NULL,
+  serial TEXT, imei TEXT
+);
+
+-- Returns / RMA (simple)
+CREATE TABLE rma (
+  id SERIAL PRIMARY KEY,
+  order_id INT NOT NULL REFERENCES order_hdr(id) ON DELETE CASCADE,
+  reason TEXT, status TEXT NOT NULL DEFAULT 'requested', -- requested | approved | rejected | received | refunded
+  photos JSONB DEFAULT '[]'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+</pre>
+        </div>
+        <div class="card">
+          <h2>FastAPI Routes (public + admin)</h2>
+<pre class="mono" style="white-space:pre;overflow:auto;max-height:420px"># Public API (Storefront)
+GET   /api/categories                  -> tree/list
+GET   /api/products?category=&q=       -> search & listing
+GET   /api/products/{id}               -> product + variants + media
+GET   /api/variants/{id}               -> variant detail (price/stock)
+POST  /api/cart                        -> create/update cart (cookie id)
+POST  /api/cart/items                  -> add item {variant_id, qty}
+PATCH /api/cart/items/{item_id}        -> update qty
+DELETE /api/cart/items/{item_id}       -> remove
+POST  /api/checkout/create_session     -> Stripe Checkout; returns url
+POST  /api/webhooks/stripe             -> payments webhook
+
+# Account
+GET   /api/me/orders                   -> list orders for current user
+GET   /api/me/orders/{id}
+POST  /api/rma                         -> start a return {order_id, reason, photos[]}
+
+# Admin (JWT/session protected)
+GET   /admin/products                  -> list
+POST  /admin/products                  -> create {title, brand, model, category_id, specs}
+PATCH /admin/products/{id}             -> update
+DELETE /admin/products/{id}
+
+GET   /admin/variants?product_id=      -> list variants
+POST  /admin/variants                  -> create {product_id, grade, price, qty, attributes, warranty_days}
+PATCH /admin/variants/{id}
+DELETE /admin/variants/{id}
+
+POST  /admin/variants/{id}/media       -> upload/link image
+DELETE /admin/media/{id}
+
+GET   /admin/orders?status=
+PATCH /admin/orders/{id}               -> update status / fulfillment / refund
+
+# Auth
+POST  /auth/login  | /auth/logout | /auth/register (optional)
+</pre>
+
+          <details style="margin-top:8px">
+            <summary><b>Starter Repo Layout</b></summary>
+<pre class="mono">store-mvp/
+├─ apps/
+│  ├─ web/                    # Next.js storefront
+│  │  ├─ pages/
+│  │  ├─ components/
+│  │  ├─ lib/
+│  │  └─ env.example
+│  └─ api/                    # FastAPI service
+│     ├─ main.py              # app factory, routes include
+│     ├─ deps.py              # auth deps
+│     ├─ routers/
+│     │  ├─ public.py         # categories/products/cart/checkout
+│     │  ├─ admin.py          # CRUD for products/variants/media/orders
+│     │  └─ webhooks.py       # stripe
+│     ├─ models.py            # SQLAlchemy models
+│     ├─ schemas.py           # Pydantic
+│     ├─ db.py                # session/engine
+│     ├─ services/            # stripe, rma, emails
+│     └─ alembic/             # migrations
+├─ packages/
+│  └─ ui/                     # shared UI (optional)
+├─ docker-compose.yml         # db + api + admin
+├─ .env.example
+└─ README.md
+</pre>
+          </details>
+
+          <details>
+            <summary><b>Pydantic Schemas (excerpt)</b></summary>
+<pre class="mono">class VariantBase(BaseModel):
+    product_id: int
+    condition_grade: Literal['A','B','C','New','Refurb']
+    attributes: dict = {}
+    price_cents: conint(ge=0)
+    compare_at_cents: Optional[int]
+    qty: conint(ge=0) = 0
+    warranty_days: int = 0
+
+class ProductOut(BaseModel):
+    id: int
+    title: str
+    brand: str
+    model: str
+    specs: dict
+    variants: list[VariantOut]
+</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: CHECKLIST -->
+    <section id="checklist" class="section hidden">
+      <div class="card printable">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <h2>Device Grading Checklist</h2>
+          <button class="ghost no-print" onclick="window.print()">🖨️ Print</button>
+        </div>
+        <p class="small">Tailored for phones & cameras. Grades: <b>A</b> (near‑mint), <b>B</b> (light wear), <b>C</b> (heavy wear), <b>Refurb</b>, <b>New</b>.</p>
+        <form id="gradeForm" onsubmit="event.preventDefault();exportChecklist();" class="mono">
+          <div class="grid">
+            <div>
+              <label>Category</label>
+              <select name="category">
+                <option>Phone</option>
+                <option>Camera Body</option>
+                <option>Lens</option>
+                <option>Accessory</option>
+              </select>
+            </div>
+            <div><label>Brand</label><input name="brand"/></div>
+            <div><label>Model</label><input name="model"/></div>
+            <div><label>Serial / IMEI</label><input name="serial"/></div>
+            <div><label>Shutter Count (cameras)</label><input name="shutter_count"/></div>
+            <div><label>Battery Health % (phones)</label><input name="battery_health"/></div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:12px 0"/>
+
+          <div class="grid">
+            <div class="card">
+              <h3>Cosmetic</h3>
+              <label><input type="checkbox" name="glass_ok"/> Glass/screen scratch‑free (A) / hairline only (B) / visible (C)</label><br/>
+              <label><input type="checkbox" name="body_ok"/> Body edges no dings (A) / minor (B) / notable (C)</label><br/>
+              <label><input type="checkbox" name="lens_ok"/> Lens optics clean: no fungus/haze/separation</label><br/>
+              <label><input type="checkbox" name="mount_ok"/> Mount/ports intact; no bent pins</label>
+            </div>
+            <div class="card">
+              <h3>Functional</h3>
+              <label><input type="checkbox" name="buttons_ok"/> Buttons/dials work</label><br/>
+              <label><input type="checkbox" name="focus_ok"/> AF/manual focus OK</label><br/>
+              <label><input type="checkbox" name="sensor_ok"/> Sensor test OK / no hot pixels (long exposure)</label><br/>
+              <label><input type="checkbox" name="battery_ok"/> Battery charges & holds</label><br/>
+              <label><input type="checkbox" name="wifi_ok"/> Wi‑Fi/BT/NFC OK</label>
+            </div>
+            <div class="card">
+              <h3>Included Items</h3>
+              <label><input type="checkbox" name="box"/> Box</label>
+              <label><input type="checkbox" name="charger"/> Charger/USB</label>
+              <label><input type="checkbox" name="strap"/> Strap</label>
+              <label><input type="checkbox" name="cap"/> Lens/body caps</label>
+              <label><input type="checkbox" name="manual"/> Manual</label>
+            </div>
+          </div>
+
+          <div class="grid" style="margin-top:8px">
+            <div>
+              <label>Cosmetic Notes</label>
+              <textarea name="cosmetic_notes" rows="4" style="width:100%"></textarea>
+            </div>
+            <div>
+              <label>Functional Notes</label>
+              <textarea name="functional_notes" rows="4" style="width:100%"></textarea>
+            </div>
+          </div>
+
+          <div class="grid" style="margin-top:8px">
+            <div>
+              <label>Condition Grade</label>
+              <select name="grade"><option>A</option><option>B</option><option>C</option><option>Refurb</option><option>New</option></select>
+            </div>
+            <div>
+              <label>Warranty (days)</label>
+              <input name="warranty_days" type="number" min="0" value="90"/>
+            </div>
+            <div>
+              <label>Price (USD)</label>
+              <input name="price" type="number" min="0" step="0.01"/>
+            </div>
+            <div>
+              <label>Quantity</label>
+              <input name="qty" type="number" min="0" value="1"/>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <button type="submit">Export as JSON (for Admin form)</button>
+            <span class="small">This JSON maps 1:1 to the <code class="mono">variant</code> create API.</span>
+          </div>
+          <textarea id="exportOut" class="mono" rows="8" style="width:100%;margin-top:8px" placeholder="Export output will appear here..."></textarea>
+        </form>
+      </div>
+    </section>
+  </div>
+
+<script>
+  // ------- SPA helpers -------
+  function show(id){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.v===id));
+    document.querySelectorAll('.section').forEach(s=>s.classList.toggle('hidden', s.id!==id));
+  }
+  function downloadSelf(){
+    const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+    const a = Object.assign(document.createElement('a'), {href:URL.createObjectURL(blob), download:'store-mvp-kit.html'});
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ------- Wireframes -------
+  const wf = document.getElementById('wf');
+  function block(label){ return `<div class="bar"></div><div class="small">${label}</div>`; }
+  const screens = {
+    home(){
+      document.getElementById('wfTitle').textContent = 'Wireframe: Home';
+      document.getElementById('wfHint').textContent = 'header • hero • featured • CTA';
+      wf.innerHTML = `
+        ${block('Top bar: logo • search • cart')}
+        <div class='img'>Hero promo</div>
+        <div class='row'>
+          <div class='wf' style='flex:1'><div class='img'>Phones grid</div></div>
+          <div class='wf' style='flex:1'><div class='img'>Cameras grid</div></div>
+        </div>
+        <div class='box'></div><div class='small'>Trust: returns, warranty, payments</div>`;
+    },
+    category(){
+      document.getElementById('wfTitle').textContent = 'Wireframe: Category Listing';
+      document.getElementById('wfHint').textContent = 'filters • sort • pagination';
+      wf.innerHTML = `
+        ${block('Breadcrumbs')}
+        <div class='row'>
+          <div class='wf' style='width:280px'>
+            <div class='small'><b>Filters</b></div>
+            <div class='bar'></div><div class='small'>Brand</div>
+            <div class='bar'></div><div class='small'>Model/Storage/Mount</div>
+            <div class='bar'></div><div class='small'>Condition</div>
+            <div class='bar'></div><div class='small'>Price range</div>
+          </div>
+          <div class='wf' style='flex:1'>
+            <div class='bar'></div><div class='small'>Sort: Price • Newest • Popular</div>
+            <div class='row'>
+              <div class='img' style='flex:1'>Card</div>
+              <div class='img' style='flex:1'>Card</div>
+              <div class='img' style='flex:1'>Card</div>
+            </div>
+          </div>
+        </div>`;
+    },
+    product(){
+      document.getElementById('wfTitle').textContent = 'Wireframe: Product Detail';
+      document.getElementById('wfHint').textContent = 'gallery • grade • buy box';
+      wf.innerHTML = `
+        <div class='row'>
+          <div class='img' style='flex:1;height:240px'>Gallery</div>
+          <div class='wf' style='flex:1'>
+            <div class='bar'></div><div class='small'>Title • SKU • Condition</div>
+            <div class='bar'></div><div class='small'>Variant selector (storage / mount)</div>
+            <div class='bar'></div><div class='small'>Grade rubric + notes</div>
+            <div class='bar'></div><div class='small'>Price • Add to cart</div>
+            <div class='bar'></div><div class='small'>Warranty/Returns badges</div>
+          </div>
+        </div>
+        <div class='wf'><div class='bar'></div><div class='small'>Specs table</div></div>`;
+    },
+    cart(){
+      document.getElementById('wfTitle').textContent = 'Wireframe: Cart';
+      document.getElementById('wfHint').textContent = 'items • totals • checkout';
+      wf.innerHTML = `
+        <div class='wf'>
+          <div class='bar'></div><div class='small'>Line items (thumb • title • grade • qty • price)</div>
+          <div class='bar'></div><div class='small'>Coupon • Shipping estimate</div>
+          <div class='bar'></div><div class='small'>Subtotal • Tax • Total • Checkout</div>
+        </div>`;
+    },
+    checkout(){
+      document.getElementById('wfTitle').textContent = 'Wireframe: Checkout';
+      document.getElementById('wfHint').textContent = 'address • shipping • payment';
+      wf.innerHTML = `
+        <div class='row'>
+          <div class='wf' style='flex:2'>
+            <div class='bar'></div><div class='small'>Shipping address</div>
+            <div class='bar'></div><div class='small'>Delivery method</div>
+            <div class='bar'></div><div class='small'>Email/phone</div>
+          </div>
+          <div class='wf' style='flex:1'>
+            <div class='bar'></div><div class='small'>Order summary</div>
+            <div class='bar'></div><div class='small'>Stripe Payment</div>
+          </div>
+        </div>`;
+    },
+    admin(){
+      document.getElementById('wfTitle').textContent = 'Wireframe: Admin';
+      document.getElementById('wfHint').textContent = 'inventory • orders • uploads';
+      wf.innerHTML = `
+        <div class='row'>
+          <div class='wf' style='width:260px'>
+            <div class='bar'></div><div class='small'>Nav: Products • Variants • Orders • Media</div>
+          </div>
+          <div class='wf' style='flex:1'>
+            <div class='bar'></div><div class='small'>List (search, filters)</div>
+            <div class='bar'></div><div class='small'>Form: create variant (grade, price, qty, attributes)</div>
+            <div class='bar'></div><div class='small'>Upload images</div>
+          </div>
+        </div>`;
+    }
+  };
+  function go(name){ screens[name](); }
+  screens.home();
+
+  // ------- Checklist export -------
+  function exportChecklist(){
+    const fd = new FormData(document.getElementById('gradeForm'));
+    const obj = Object.fromEntries(fd.entries());
+    // normalize
+    const booleanKeys = ['glass_ok','body_ok','lens_ok','mount_ok','buttons_ok','focus_ok','sensor_ok','battery_ok','wifi_ok','box','charger','strap','cap','manual'];
+    booleanKeys.forEach(k=> obj[k] = fd.get(k) ? true : false);
+    const payload = {
+      product: { brand: obj.brand||'', model: obj.model||'', category: obj.category||'' },
+      serials: { serial: obj.serial||null, imei: obj.serial||null },
+      metrics: { shutter_count: obj.shutter_count||null, battery_health_pct: obj.battery_health||null },
+      condition: {
+        grade: obj.grade || 'B',
+        cosmetic: { glass_ok: obj.glass_ok, body_ok: obj.body_ok, notes: obj.cosmetic_notes||'' },
+        functional: { buttons_ok: obj.buttons_ok, focus_ok: obj.focus_ok, sensor_ok: obj.sensor_ok, battery_ok: obj.battery_ok, wifi_ok: obj.wifi_ok, notes: obj.functional_notes||'' }
+      },
+      included_items: { box: obj.box, charger: obj.charger, strap: obj.strap, caps: obj.cap, manual: obj.manual },
+      offer: { price_usd: Number(obj.price||0), qty: Number(obj.qty||1), warranty_days: Number(obj.warranty_days||0) }
+    };
+    // Map to Variant create API (attributes + price)
+    const variantCreate = {
+      product_id: 0, // fill in on admin
+      condition_grade: payload.condition.grade,
+      attributes: {
+        category: payload.product.category,
+        brand: payload.product.brand,
+        model: payload.product.model,
+        shutter_count: payload.metrics.shutter_count,
+        battery_health_pct: payload.metrics.battery_health_pct,
+        included: payload.included_items,
+      },
+      price_cents: Math.round((payload.offer.price_usd||0)*100),
+      qty: payload.offer.qty,
+      warranty_days: payload.offer.warranty_days
+    };
+    document.getElementById('exportOut').value = JSON.stringify({checklist: payload, variant_create: variantCreate}, null, 2);
+  }
+</script>
+</body>
+</html>
